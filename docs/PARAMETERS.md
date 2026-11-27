@@ -1,4 +1,4 @@
-# mLRS Documentation: Parameters (v1.4.02) #
+# mLRS Documentation: Parameters (v1.5.00) #
 
 ([back to main page](../README.md))
 
@@ -53,7 +53,7 @@ The last two options enable receive diversity while allowing the transmit path t
 
 #### Tx Ch Source #### 
 Selects the source from which the RC data should be read. 
-Can be: "none", "crsf", "in", "mbridge".
+Can be: "none", "crsf", "in".
 
 #### Tx Ch Order #### 
 Channel order of the RC data provided to the Tx module. 
@@ -65,7 +65,7 @@ Can be: "sbus", "sbus inv".
 
 #### Tx Ser Port #### 
 Selects the destination/source of the serial data stream. 
-Can be: "serial", "wbridge", "serial2", "com", "mbridge". 
+Can be: "serial", "wbridge", "serial2", "com", "crsfbridge". 
 
 #### Tx Ser Baudrate #### 
 Baudrate of the serial data stream. Effective only if "Tx Ser Port" = "serial", "serial2", or "com". 
@@ -75,7 +75,7 @@ The default is 115200 bps, which is appropriate for almost all cases. Anything b
 
 #### Tx Ser Port2 #### 
 Selects the destination/source of the second serial data stream. 
-Can be: "none", "serial", "wbridge", "serial2"
+Can be: "none", "serial", "wbridge", "serial2". "crsfbridge"
 
 #### Tx Ser Baudrate2 #### 
 Baudrate of the second serial data stream.
