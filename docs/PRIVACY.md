@@ -24,7 +24,7 @@ The following operational considerations apply when using the privacy features:
 
 Initial binding: A new binding must be performed at least once before the privacy features can be used. This is necessary because the Tx module and receiver must obtain the information required to generate the secret keys (see [Technical Details]).
 
-Privacy levels 2 and 3: Both the Tx module and receiver must be started from a powered-off state. Either device may be powered on first; no specific startup sequence is required. Once a connection has been established, repowering either device will result in a loss of connection.
+Privacy levels 2 and 3: Both the Tx module and receiver must be started from a powered-off state. Either device may be powered on first; no specific startup sequence is required. Once a connection has been established, repowering the receiver will result in a permanent loss of connection (the receiver will not reconnect).
 
 ## Technical Details
 
@@ -36,9 +36,9 @@ Upon binding, a 32-byte key (static key) is constructed from the bind phrase, th
 
 The actual key used in the communication - the session key - is created after power-up, when the Tx module and receiver establish their first connection. Another, fresh 64-bit random number - the session random number - is exchanged between the Tx module and receiver and protected using the static key and a 12-byte random nonce. The session random number is then used with the material established before during binding (bind phrase, Tx module and receiver UIDs, 64-bit random number) to derive the 256-bit session key. Consequently, each session uses a fresh secret key. 
 
-Therefore, a new binding is not needed for each session. Since the exchange of the session random number is secured with the static key and is only exchanged at first connection after power up, it can usually be considered secure. However, again, if there is any suspicion that the static key has been compromised, a new binding should be performed.
+Therefore, a new binding is not needed for each session. Since the exchange of the session random number is secured with the static key and is only exchanged at first connection after power up or then the Tx module is repowered, it can usually be considered secure. However, again, if there is any suspicion that the static key has been compromised, a new binding should be performed.
 
-The random numbers are obtained from a hardware TRNG. Not all Tx modules contain a TRNG, and some are lacking in performance; these devices therefore do not support the privacy features (currently these are those with a STM32F103, STM32WLE or EPS8266 processor).
+The random numbers are obtained from a hardware TRNG. Not all Tx modules contain a TRNG, and some are lacking in performance; these devices therefore do not support the privacy features (currently these are those with a STM32F103, STM32WLE or ESP8266 processor).
 
 mLRS uses the [Monocypher](https://monocypher.org/) cryptographic library.
 
